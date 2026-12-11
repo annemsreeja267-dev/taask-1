@@ -1,0 +1,71 @@
+services:
+  jenkins:
+    image: jenkins/jenkins:lts-jdk21
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+    networks:
+      - controller
+    # Keep builds off the controller. All work runs on labeled agents.
+    environment:
+      JAVA_OPTS: "-Djenkins.install.runSetupWizard=true"
+
+  linux-amd64:
+    image: jenkins/inbound-agent:jdk21
+    platform: linux/amd64
+    restart: unless-stopped
+    init: true
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=256m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      JENKINS_URL: http://jenkins:8080/
+      JENKINS_AGENT_NAME: linux-amd64
+      # Leave blank until the matching Jenkins node has been created.
+      JENKINS_SECRET: ${JENKINS_SECRET_AMD64:-}
+      JENKINS_WEB_SOCKET: "true"
+      JENKINS_AGENT_WORKDIR: /home/jenkins/agent
+    depends_on:
+      - jenkins
+    networks:
+      - controller
+
+  linux-arm64:
+    image: jenkins/inbound-agent:jdk21
+    platform: linux/arm64
+    restart: unless-stopped
+    init: true
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=256m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      JENKINS_URL: http://jenkins:8080/
+      JENKINS_AGENT_NAME: linux-arm64
+      # Leave blank until the matching Jenkins node has been created.
+      JENKINS_SECRET: ${JENKINS_SECRET_ARM64:-}
+      JENKINS_WEB_SOCKET: "true"
+      JENKINS_AGENT_WORKDIR: /home/jenkins/agent
+    depends_on:
+      - jenkins
+    networks:
+      - controller
+
+networks:
+  controller:
+    driver: bridge
+
+volumes:
+  jenkins_home:
+
