@@ -21,6 +21,7 @@ services:
     read_only: true
     tmpfs:
       - /tmp:rw,noexec,nosuid,size=256m
+      - /home/jenkins/agent:rw,nosuid,size=512m,uid=1000,gid=1000,mode=0770
     cap_drop:
       - ALL
     security_opt:
@@ -46,6 +47,7 @@ services:
     read_only: true
     tmpfs:
       - /tmp:rw,noexec,nosuid,size=256m
+      - /home/jenkins/agent:rw,nosuid,size=512m,uid=1000,gid=1000,mode=0770
     cap_drop:
       - ALL
     security_opt:
