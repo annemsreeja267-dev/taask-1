@@ -53,7 +53,7 @@ Create a **Pipeline** job in Jenkins. Select **Pipeline script from SCM** if you
 
 - The controller listens on host loopback only (`127.0.0.1:8080`). Keep it behind authenticated access and TLS before exposing it to a network.
 - Agents join a private Compose bridge and use WebSocket remoting over the controller's HTTP endpoint. No inbound agent TCP port is published.
-- The controller has no host workspace mount, and agents run as UID 1000 with a read-only root filesystem, dropped Linux capabilities, `no-new-privileges`, and a bounded temporary filesystem.
+- The controller has no host workspace mount. Agents run as UID 1000 with a read-only root filesystem, a bounded writable in-memory workspace, dropped Linux capabilities, `no-new-privileges`, and a separate bounded temporary filesystem.
 - These containers provide useful process and filesystem isolation for a lab, not a hardened hostile-code boundary. Use dedicated VMs or separate hosts, restricted credentials, and network policy for untrusted builds.
 - Pin image digests and use a managed secret store before using this as a production deployment.
 
