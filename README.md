@@ -12,18 +12,22 @@ The `linux-arm64` service requests an ARM64 container. Docker Desktop on an amd6
 
 ## Start the controller
 
-From this directory, start only Jenkins:
+Run these commands from the repository folder. The first starts the Jenkins controller in the background; the second follows its startup logs:
 
 ```sh
 docker compose up -d jenkins
 docker compose logs -f jenkins
 ```
 
-Open [http://localhost:8080](http://localhost:8080), complete the setup wizard, and install the suggested plugins (including Pipeline). Retrieve the initial administrator password if requested with:
+Open the **Jenkins controller** at [http://localhost:8080](http://localhost:8080), complete the setup wizard, and install the suggested plugins (including Pipeline). The port 8080 address is the Jenkins UI; it is not the build-report preview.
+
+If Jenkins asks for its initial administrator password, open a second terminal in this directory and run:
 
 ```sh
 docker compose exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword
 ```
+
+The separate **sample report preview** runs at [http://localhost:8107](http://localhost:8107). Start it from this directory with `node .\\serve-local.js`; keep that terminal open while viewing the preview.
 
 ## Create inbound nodes
 
