@@ -53,7 +53,7 @@ Create a **Pipeline** job in Jenkins. Select **Pipeline script from SCM** if you
 
 ## Public report preview
 
-The static sample report is published through GitHub Pages at [https://annemsreeja267-dev.github.io/taask-1/](https://annemsreeja267-dev.github.io/taask-1/). It is sample data, not a live Jenkins connection. The `pages.yml` workflow deploys updates from the `site/` folder when GitHub Pages is configured to use GitHub Actions.
+The public Pages workflow and sample report are committed. To publish them, open **Settings → Pages** for this repository and set **Source** to **GitHub Actions**. GitHub will then deploy the site at [https://annemsreeja267-dev.github.io/taask-1/](https://annemsreeja267-dev.github.io/taask-1/). The page contains sample data, not a live Jenkins connection.
 
 ## Build reports
 
