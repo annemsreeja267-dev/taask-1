@@ -68,7 +68,7 @@ pipeline {
 </head>
 <body>
   <h1>Jenkins Remoting Build Report</h1>
-  <p>Build #${env.BUILD_NUMBER} · ${new Date().format("yyyy-MM-dd HH:mm:ss z")}</p>
+  <p>Build #${env.BUILD_NUMBER} · ${env.BUILD_ID}</p>
   <table>
     <thead><tr><th>Agent</th><th>Architecture detected</th><th>Result</th></tr></thead>
     <tbody>
@@ -80,6 +80,7 @@ pipeline {
 </body>
 </html>
 """
+          sh 'mkdir -p reports'
           writeFile file: 'reports/build-report.html', text: report
         }
         archiveArtifacts artifacts: 'reports/build-report.html', fingerprint: true
