@@ -27,7 +27,7 @@ If Jenkins asks for its initial administrator password, open a second terminal i
 docker compose exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword
 ```
 
-The separate **sample report preview** runs at [http://localhost:8107](http://localhost:8107). Start it from this directory with `node .\\serve-local.js`; keep that terminal open while viewing the preview.
+The separate **sample report preview** runs at [http://localhost:8107](http://localhost:8107). Start it from this directory with `node .\serve-local.js`; keep that terminal open while viewing the preview.
 
 ## Create inbound nodes
 
