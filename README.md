@@ -49,6 +49,18 @@ Keep `.env` private. It is excluded from version control. If a secret is exposed
 
 Create a **Pipeline** job in Jenkins. Select **Pipeline script from SCM** if you have placed this project in a Git repository; otherwise paste the contents of `Jenkinsfile` into the job's Pipeline script field. Run the job and confirm the two stages execute on agents whose `uname -m` output matches their labels.
 
+## Build reports
+
+The Jenkinsfile records each agent stage's result and architecture. A final pipeline stage creates `reports/build-report.html` and archives it in the Jenkins build. Open a build, then select **Artifacts → reports/build-report.html** to view its real run report.
+
+The standalone local page is only a sample dashboard and is not connected to Jenkins. To open it from a cloned repository, run:
+
+```powershell
+node .\\serve-local.js
+```
+
+Then browse to [http://localhost:8097](http://localhost:8097). Keep the terminal open while viewing the page.
+
 ## Security and isolation notes
 
 - The controller listens on host loopback only (`127.0.0.1:8080`). Keep it behind authenticated access and TLS before exposing it to a network.
