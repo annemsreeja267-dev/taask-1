@@ -12,14 +12,14 @@ The `linux-arm64` service requests an ARM64 container. Docker Desktop on an amd6
 
 ## Start the controller
 
-Run these commands from the repository folder. The Jenkins controller listens on host port 8107 and container port 8080:
+Run these commands from the repository folder. Jenkins listens on host port 8098 and container port 8080:
 
 ```sh
 docker compose up -d jenkins
 docker compose logs -f jenkins
 ```
 
-Open the **Jenkins controller** at [http://localhost:8107](http://localhost:8107), complete the setup wizard, and install the suggested plugins (including Pipeline). The Docker WebServer project uses port 8080; this Jenkins project uses port 8107.
+Open the **Jenkins controller** at [http://localhost:8098](http://localhost:8098), complete the setup wizard, and install the suggested plugins (including Pipeline). The Docker WebServer project uses port 8080; Jenkins uses port 8098.
 
 If Jenkins asks for its initial administrator password, open a second terminal in this directory and run:
 
@@ -53,11 +53,13 @@ Create a **Pipeline** job in Jenkins. Select **Pipeline script from SCM** if you
 
 ## Build reports
 
-The Jenkinsfile records each agent stage's result and detected architecture. After a run, open the Jenkins build page at localhost:8107 and select **Artifacts → reports/build-report.html** to view the report produced by that actual build.
+The Jenkinsfile creates and archives a report from each actual pipeline run. Open the build in Jenkins at localhost:8098, then select **Artifacts → reports/build-report.html**.
+
+For a sample report page that works without Docker, run `node .\\serve-local.js` from this directory and open [http://localhost:8107](http://localhost:8107). Keep the terminal open while viewing it. This sample is not live Jenkins data.
 
 ## Security and isolation notes
 
-- The controller listens on host loopback only (`127.0.0.1:8107`). Keep it behind authenticated access and TLS before exposing it to a network.
+- The controller listens on host loopback only (`127.0.0.1:8098`). Keep it behind authenticated access and TLS before exposing it to a network.
 - Agents join a private Compose bridge and use WebSocket remoting over the controller's HTTP endpoint. No inbound agent TCP port is published.
 - The controller has no host workspace mount. Agents run as UID 1000 with a read-only root filesystem, a bounded writable in-memory workspace, dropped Linux capabilities, `no-new-privileges`, and a separate bounded temporary filesystem.
 - These containers provide useful process and filesystem isolation for a lab, not a hardened hostile-code boundary. Use dedicated VMs or separate hosts, restricted credentials, and network policy for untrusted builds.
