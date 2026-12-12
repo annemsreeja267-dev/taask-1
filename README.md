@@ -51,6 +51,10 @@ Keep `.env` private. It is excluded from version control. If a secret is exposed
 
 Create a **Pipeline** job in Jenkins. Select **Pipeline script from SCM** if you have placed this project in a Git repository; otherwise paste the contents of `Jenkinsfile` into the job's Pipeline script field. Run the job and confirm the two stages execute on agents whose `uname -m` output matches their labels.
 
+## Public report preview
+
+The static sample report is published through GitHub Pages at [https://annemsreeja267-dev.github.io/taask-1/](https://annemsreeja267-dev.github.io/taask-1/). It is sample data, not a live Jenkins connection. The `pages.yml` workflow deploys updates from the `site/` folder when GitHub Pages is configured to use GitHub Actions.
+
 ## Build reports
 
 The Jenkinsfile creates and archives a report from each actual pipeline run. Open the build in Jenkins at localhost:8098, then select **Artifacts → reports/build-report.html**.
