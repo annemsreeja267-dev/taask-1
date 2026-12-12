@@ -19,7 +19,7 @@ docker compose up -d jenkins
 docker compose logs -f jenkins
 ```
 
-Open the **Jenkins controller** at [http://localhost:8080](http://localhost:8080), complete the setup wizard, and install the suggested plugins (including Pipeline). The port 8080 address is the Jenkins UI; it is not the build-report preview.
+Open the **Jenkins controller** at [http://localhost:8098](http://localhost:8098), complete the setup wizard, and install the suggested plugins (including Pipeline). The port 8080 address is the Jenkins UI; it is not the build-report preview.
 
 If Jenkins asks for its initial administrator password, open a second terminal in this directory and run:
 
@@ -63,11 +63,11 @@ The standalone local page is only a sample dashboard and is not connected to Jen
 node .\serve-local.js
 ```
 
-Then browse to [http://localhost:8107](http://localhost:8107). Keep the terminal open while viewing the page. The Jenkins controller UI at `localhost:8080` is a separate service.
+Then browse to [http://localhost:8107](http://localhost:8107). Keep the terminal open while viewing the page. The Jenkins controller UI at `localhost:8098` is a separate service.
 
 ## Security and isolation notes
 
-- The controller listens on host loopback only (`127.0.0.1:8080`). Keep it behind authenticated access and TLS before exposing it to a network.
+- The controller listens on host loopback only (`127.0.0.1:8098`). Keep it behind authenticated access and TLS before exposing it to a network.
 - Agents join a private Compose bridge and use WebSocket remoting over the controller's HTTP endpoint. No inbound agent TCP port is published.
 - The controller has no host workspace mount. Agents run as UID 1000 with a read-only root filesystem, a bounded writable in-memory workspace, dropped Linux capabilities, `no-new-privileges`, and a separate bounded temporary filesystem.
 - These containers provide useful process and filesystem isolation for a lab, not a hardened hostile-code boundary. Use dedicated VMs or separate hosts, restricted credentials, and network policy for untrusted builds.
