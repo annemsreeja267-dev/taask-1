@@ -59,7 +59,7 @@ The standalone local page is only a sample dashboard and is not connected to Jen
 node .\\serve-local.js
 ```
 
-Then browse to [http://localhost:8107](http://localhost:8107). Keep the terminal open while viewing the page.
+Then browse to [http://localhost:8107](http://localhost:8107). Keep the terminal open while viewing the page. The Jenkins controller UI at `localhost:8080` is a separate service.
 
 ## Security and isolation notes
 
