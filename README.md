@@ -10,6 +10,58 @@ This lab runs a local Jenkins controller and two inbound agents: Linux amd64 and
 
 The `linux-arm64` service requests an ARM64 container. Docker Desktop on an amd64 machine may need ARM emulation enabled. For a real ARM machine, the ARM64 job runs natively. The amd64 service similarly uses amd64 emulation when hosted on ARM.
 
+## Localhost run flow
+
+This project has two local URLs. Start the Jenkins controller for real remoting jobs; the report preview is a separate sample page.
+
+### 1. Get the latest repo
+
+In PowerShell, from your local `taask-1` folder:
+
+```powershell
+git pull
+```
+
+### 2. Start Jenkins
+
+Start Docker Desktop first. In Terminal 1, from the `taask-1` folder:
+
+```powershell
+docker compose up -d jenkins
+docker compose logs -f jenkins
+```
+
+When Jenkins finishes starting, open [http://localhost:8098](http://localhost:8098). Complete the setup wizard. If prompted for the initial password, open Terminal 2 in the same folder and run:
+
+```powershell
+docker compose exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword
+```
+
+### 3. Connect the remote agents
+
+Create the `linux-amd64` and `linux-arm64` nodes in Jenkins, copy each node secret to `.env` using `.env.example`, then start the agents:
+
+```powershell
+docker compose up -d linux-amd64 linux-arm64
+docker compose ps
+```
+
+### 4. Run the pipeline and view its report
+
+Run the Jenkins Pipeline job that uses this repo's `Jenkinsfile`. After it completes, open the build in Jenkins at port 8098 and select **Artifacts → reports/build-report.html**.
+
+### 5. Optional sample report page
+
+To show the sample report without starting Docker, run this in another terminal:
+
+```powershell
+node .\\serve-local.js
+```
+
+Then open [http://localhost:8107](http://localhost:8107). This page uses sample data, not live Jenkins results.
+
+The Docker WebServer project is separate and uses [http://localhost:8080](http://localhost:8080). Do not use its port for the Jenkins controller.
+
 ## Start the controller
 
 Run these commands from the repository folder. Jenkins listens on host port 8098 and container port 8080:
