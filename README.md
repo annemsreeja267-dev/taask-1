@@ -56,7 +56,7 @@ The Jenkinsfile records each agent stage's result and architecture. A final pipe
 The standalone local page is only a sample dashboard and is not connected to Jenkins. To open it from a cloned repository, run:
 
 ```powershell
-node .\\serve-local.js
+node .\serve-local.js
 ```
 
 Then browse to [http://localhost:8107](http://localhost:8107). Keep the terminal open while viewing the page. The Jenkins controller UI at `localhost:8080` is a separate service.
