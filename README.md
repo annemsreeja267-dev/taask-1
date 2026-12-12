@@ -55,7 +55,7 @@ Run the Jenkins Pipeline job that uses this repo's `Jenkinsfile`. After it compl
 To show the sample report without starting Docker, run this in another terminal:
 
 ```powershell
-node .\\serve-local.js
+node .\serve-local.js
 ```
 
 Then open [http://localhost:8107](http://localhost:8107). This page uses sample data, not live Jenkins results.
