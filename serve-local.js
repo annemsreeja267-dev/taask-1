@@ -1,7 +1,7 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const port = Number(process.argv[2] || 8097);
+const port = Number(process.argv[2] || 8107);
 const html = fs.readFileSync(path.join(__dirname, 'index.html'));
 http.createServer((req, res) => {
   if (req.url !== '/' && !req.url.startsWith('/?')) {
